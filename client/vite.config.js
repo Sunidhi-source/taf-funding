@@ -11,6 +11,14 @@ export default defineConfig(({ mode }) => ({
     },
   ],
   clearScreen: false,
+  build: {
+    target: "es2019",
+    cssMinify: true,
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: { manualChunks: (id) => (id.includes("node_modules") ? "vendor" : undefined) },
+    },
+  },
   server: {
     proxy: {
       "/api": {

@@ -3,14 +3,13 @@
 <title>The Absel Funding – Prove your edge. Get funded.</title>
 <meta name="description" content="The Absel Funding: trade our capital, keep up to 90% of the profit, and get paid every week.">
 <meta name="theme-color" content="#050505">
-<link rel="icon" type="image/png" href="/favicon-v2.png"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://www.theabselfunding.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Absel Funding">
 <meta property="og:title" content="The Absel Funding – Prove your edge. Get funded."><meta property="og:description" content="Trade our capital, keep up to 90% of the profit, and get paid every week.">
 <meta property="og:image" content="/og-v2.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/og-v2.png">
-<link rel="preload" as="image" href="/logo-v2.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://cdn.livechatinc.com" crossorigin><link rel="dns-prefetch" href="https://api.livechatinc.com"><link rel="dns-prefetch" href="https://accounts.livechat.com">
-<link rel="preload" as="script" href="https://cdn.livechatinc.com/tracking.js">
+<link rel="preload" as="image" href="/logo-v2.webp" type="image/webp"><link rel="preload" as="image" href="/car-hero.webp" type="image/webp" fetchpriority="high"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&display=swap"></noscript>
+<link rel="dns-prefetch" href="https://cdn.livechatinc.com">
 <style>
 #chat-ph{position:fixed;right:18px;bottom:18px;z-index:2147483000;width:60px;height:60px;border:0;border-radius:50%;padding:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#f01420,#8c0007);box-shadow:0 6px 22px rgba(229,9,20,.45);transition:opacity .2s,transform .2s}
 #chat-ph:hover{transform:scale(1.06)}#chat-ph svg{width:28px;height:28px;fill:currentColor}
@@ -25,11 +24,20 @@ window.__lc=window.__lc||{};window.__lc.organizationId="__CHAT_ORG_ID__";
   api.on=push("on");api.once=push("once");api.off=push("off");api.call=push("call");
   api.get=function(){if(!api._h)throw new Error("[LiveChatWidget] getters need the widget to be loaded");return api._h.apply(null,["get",slice.call(arguments)])};
   w.LiveChatWidget=w.LiveChatWidget||api;
-  var s=d.createElement("script");s.async=true;s.src="https://cdn.livechatinc.com/tracking.js";
-  /* if blocked (ad blocker, offline) remove the placeholder instead of leaving a dead button */
-  s.onerror=function(){var b=d.getElementById("chat-ph");b&&b.remove()};
-  d.head.appendChild(s);
+  /* The chat script is loaded AFTER the page is interactive (first touch/scroll/click, or ~3s after load),
+     so it never competes with the hero image and app bundle. A click on the bubble loads it immediately. */
+  var started=false;
+  function loadChat(){
+    if(started)return;started=true;
+    var s=d.createElement("script");s.async=true;s.src="https://cdn.livechatinc.com/tracking.js";
+    /* if blocked (ad blocker, offline) remove the placeholder instead of leaving a dead button */
+    s.onerror=function(){var b=d.getElementById("chat-ph");b&&b.remove()};
+    d.head.appendChild(s);
+  }
+  w.__loadChat=loadChat;
+  ["pointerdown","keydown","scroll","touchstart"].forEach(function(e){w.addEventListener(e,loadChat,{once:true,passive:true})});
+  w.addEventListener("load",function(){setTimeout(loadChat,3000)});
   w.LiveChatWidget.on("ready",function(){var b=d.getElementById("chat-ph");if(b){b.classList.add("gone");setTimeout(function(){b.remove()},300)}});
 })(window,document,[].slice);
 </script>
-</head><body><div id="root"></div><button id="chat-ph" type="button" aria-label="Open live chat" onclick="this.classList.add('wait');LiveChatWidget.call('maximize')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></button><script type="module" src="/src/main.jsx"></script></body></html>
+</head><body><div id="root"></div><button id="chat-ph" type="button" aria-label="Open live chat" onclick="this.classList.add('wait');window.__loadChat();LiveChatWidget.call('maximize')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></button><script type="module" src="/src/main.jsx"></script></body></html>

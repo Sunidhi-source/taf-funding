@@ -23,7 +23,7 @@ const PLANS=[
 
 /* decorative parallax backdrop; hidden until fx.js activates it */
 const FxBg=memo(()=><div id="fx-bg" aria-hidden="true" hidden>
-  <div className="fx-scene"><img src="/track-wide.jpg" alt="" decoding="async" loading="lazy"/></div>
+  <div className="fx-scene"><img src="/track-wide.webp" alt="" decoding="async" loading="lazy"/></div>
   <div className="fx-shade"/><div className="fx-glow"/>
   <div className="fx-rings">
     <div className="fx-ring r1"><svg className="fx-spin" viewBox="0 0 1000 1000" fill="none" stroke="#cfcfd4"><circle cx="500" cy="500" r="486" strokeOpacity=".1"/><circle className="fx-tick" cx="500" cy="500" r="466" strokeWidth="12" strokeOpacity=".16" strokeDasharray="1.5 22.9"/><circle className="fx-tick" cx="500" cy="500" r="462" strokeWidth="20" strokeOpacity=".22" strokeDasharray="3 238.9"/></svg></div>
@@ -86,12 +86,12 @@ function RulesHub(){
       <div><h1><span className="t1">Know the rules</span><span className="red">before you trade</span></h1>
         <p className="sub">Our guidelines keep every evaluation fair, transparent and focused on performance. Browse the topics below, or reach out if you need a hand.</p>
         <Link className="btn p" to="/contact-us">Contact us <i className="ar">&rarr;</i></Link></div>
-      <img className="side-img" src="/car-rear.jpg" alt="" loading="lazy"/></div></section>
+      <img className="side-img" src="/car-rear.webp" alt="" loading="lazy"/></div></section>
     <section className="hc"><div className="wrap">
       <div className="hc-banner"><h2>Hi there, what do you need help with today?</h2></div>
       <div className="hc-grid">{RULES.map(x=><Link key={x.id} className="card hc-card" to={x.articles.length===1?to(x,x.articles[0]):to(x)}>
         <span className="ic"><Ico d={ICONS[x.icon]}/></span><h3>{x.title}</h3><p>{x.sub}</p>
-        <div className="meta"><img src="/favicon-v2.png" alt="" width="20" height="20"/><span>{by}</span><i>•</i><span>{x.articles.length} article{x.articles.length>1?'s':''}</span></div></Link>)}</div></div></section></>
+        <div className="meta"><img src="/favicon-48.png" alt="" width="20" height="20"/><span>{by}</span><i>•</i><span>{x.articles.length} article{x.articles.length>1?'s':''}</span></div></Link>)}</div></div></section></>
 }
 
 const CI={
