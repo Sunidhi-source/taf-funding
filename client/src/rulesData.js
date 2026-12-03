@@ -200,9 +200,8 @@ export const RULES=[
 
  {id:'withdrawal-methods-and-profit-splits',title:'Withdrawal methods and profit splits',body:`
   <h3>Withdrawal methods</h3>
-  <p>Available payout methods may include:</p>
-  <ul><li>Cryptocurrency (USDT and other supported crypto assets).</li><li>UPI transfers.</li><li>Bank transfers.</li><li>E-wallet payments, where available.</li></ul>
-  <p>Payment options may vary depending on the trader’s location, availability, and selected payout method.</p>
+  <p>Your payout method depends on how you bought your account:</p>
+  <ul><li>If you buy your account through UPI, you will receive your payout in UPI.</li><li>If you buy your account through crypto, you will receive your payout in crypto.</li><li>If you buy your account through a credit or debit card, you will receive your payout in crypto.</li></ul>
   <h3>Profit split</h3>
   ${SPLIT}
   <h3>Payout frequency</h3>
