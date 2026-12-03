@@ -22,6 +22,11 @@ const FLOAT=`<h3>Floating loss rule</h3>
 const WEEKEND=`<h3>Yes — Weekend Holding Is Allowed (With Prior Approval)</h3>
   <ul><li>Traders are permitted to hold positions over the weekend in both challenge and funded phases, but prior approval is required.</li><li>To hold trades over the weekend, traders must email support / contact us for live support before the market closes on Friday informing the team that positions will remain open.</li><li>Failure to notify support before the Friday market close will result in a hard breach and account termination.</li><li>You may keep trades open beyond the market close on Friday and continue managing them when the market reopens, provided approval has been granted.</li></ul>`
 const SPLIT=`<ul><li><b>1-Step &amp; 2-Step Accounts:</b> First payout 80%, Second payout 85%, Third payout and thereafter 90% lifetime.</li><li><b>Limitless Account:</b> First payout 60%, Second payout 70%, Third payout and thereafter 90% lifetime.</li></ul>`
+const GAMBLING=`<h3>Gambling behavior</h3>
+  <p>Trading should be based on a structured strategy and proper analysis.</p>
+  <p>The following may be considered gambling behavior:</p>
+  <ul><li>Random trades without analysis.</li><li>Revenge trading after a loss.</li><li>Overtrading to recover losses.</li><li>Emotion-based entries.</li><li>Increasing risk after losing trades.</li></ul>
+  <p>Such behavior may be reviewed by the Risk Management Team.</p>`
 const FREQ=`<ul><li><b>1-Step &amp; 2-Step Accounts:</b> Payouts are available every 12 days.</li><li><b>Limitless Account:</b> Payouts are available every 18 days. (12 days with the applicable add-on)</li></ul>`
 
 export const RULES=[
@@ -92,6 +97,7 @@ export const RULES=[
   <h3>Tick scalping</h3>
   <p>Tick scalping refers to extremely fast trades intended to capture very small price movements, such as:</p>
   <ul><li>Opening and closing trades within 120 seconds.</li><li>High-frequency micro-scalping.</li></ul>
+  ${GAMBLING}
   <h3>Challenge structure</h3>
   <ul><li>Achieve a 9% profit target.</li><li>Follow all trading rules and respect the applicable drawdown rules.</li><li>After achieving the profit target, the account enters a 24-hour trading-behaviour review. Once approved, the trader proceeds to the funded stage.</li></ul>
   <h3>Minimum trading days</h3>
@@ -108,6 +114,7 @@ export const RULES=[
   <h3>Tick scalping</h3>
   <p>Tick scalping refers to extremely fast trades intended to capture very small price movements, such as:</p>
   <ul><li>Opening and closing trades within 120 seconds.</li><li>High-frequency micro-scalping.</li></ul>
+  ${GAMBLING}
   <h3>Challenge structure</h3>
   <p>Traders must successfully complete both phases to qualify for a funded account.</p>
   <ul><li><b>Phase 1: Performance evaluation.</b> Achieve an 8% profit target, follow all trading rules and respect the maximum drawdown rules. After completing Phase 1, the account enters a 24-hour review period. Once approved, the trader advances to Phase 2.</li><li><b>Phase 2: Verification.</b> Achieve a 5% profit target and continue following all trading rules. After Phase 2, the account undergoes another 24-hour review before funding.</li></ul>
@@ -132,6 +139,7 @@ export const RULES=[
   <h3>Tick scalping</h3>
   <p>Tick scalping refers to extremely fast trades intended to capture micro-movements, including:</p>
   <ul><li>Opening and closing trades within 120 seconds.</li><li>High-frequency micro-scalping.</li></ul>
+  ${GAMBLING}
   <h3>Consistency rule</h3>
   <p>The 20% Consistency Rule ensures that traders generate profits consistently rather than relying on one exceptionally profitable trade or one highly profitable trading day.</p>
   <p><b>Rule:</b> No single trade and no single trading day can contribute more than 20% of your total requested payout.</p>
