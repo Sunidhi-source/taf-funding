@@ -26,7 +26,7 @@ const GAMBLING=`<h3>Gambling behavior</h3>
   <p>Trading should be based on a structured strategy and proper analysis.</p>
   <p>The following may be considered gambling behavior:</p>
   <ul><li>Random trades without analysis.</li><li>Revenge trading after a loss.</li><li>Overtrading to recover losses.</li><li>Emotion-based entries.</li><li>Increasing risk after losing trades.</li></ul>
-  <p>Such behavior may be reviewed by the Risk Management Team.</p>`
+  <p>Such behavior may be reviewed by the Risk Management Team and can lead to account breach.</p>`
 const FREQ=`<ul><li><b>1-Step &amp; 2-Step Accounts:</b> Payouts are available every 12 days.</li><li><b>Limitless Account:</b> Payouts are available every 18 days. (12 days with the applicable add-on)</li></ul>`
 
 export const RULES=[
