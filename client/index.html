@@ -15,29 +15,19 @@
 #chat-ph:hover{transform:scale(1.06)}#chat-ph svg{width:28px;height:28px;fill:currentColor}
 #chat-ph.wait svg{opacity:.55}#chat-ph.gone{opacity:0;pointer-events:none}
 </style>
+<!-- Start of Text (www.text.com) code -->
 <script>
-/* Live chat (Text/LiveChat): starts loading with the HTML, in parallel with the app bundle. */
-window.__lc=window.__lc||{};window.__lc.organizationId="__CHAT_ORG_ID__";window.__lc.integration_name="manual_onboarding";window.__lc.product_name="text";
-(function(w,d,slice){
-  var api={_q:[],_h:null,_v:"2.0"};
-  function push(t){return function(){var a=[t,slice.call(arguments)];return api._h?api._h.apply(null,a):api._q.push(a)}}
-  api.on=push("on");api.once=push("once");api.off=push("off");api.call=push("call");
-  api.get=function(){if(!api._h)throw new Error("[LiveChatWidget] getters need the widget to be loaded");return api._h.apply(null,["get",slice.call(arguments)])};
-  w.LiveChatWidget=w.LiveChatWidget||api;
-  /* The chat script is loaded AFTER the page is interactive (first touch/scroll/click, or ~3s after load),
-     so it never competes with the hero image and app bundle. A click on the bubble loads it immediately. */
-  var started=false;
-  function loadChat(){
-    if(started)return;started=true;
-    var s=d.createElement("script");s.async=true;s.src="https://cdn.livechatinc.com/tracking.js";
-    /* if blocked (ad blocker, offline) remove the placeholder instead of leaving a dead button */
-    s.onerror=function(){var b=d.getElementById("chat-ph");b&&b.remove()};
-    d.head.appendChild(s);
-  }
-  w.__loadChat=loadChat;
-  ["pointerdown","keydown","scroll","touchstart"].forEach(function(e){w.addEventListener(e,loadChat,{once:true,passive:true})});
-  w.addEventListener("load",function(){setTimeout(loadChat,3000)});
-  w.LiveChatWidget.on("ready",function(){var b=d.getElementById("chat-ph");if(b){b.classList.add("gone");setTimeout(function(){b.remove()},300)}});
-})(window,document,[].slice);
+    window.__lc = window.__lc || {};
+    window.__lc.organizationId = "4d3bb91c-8f3a-4596-a023-0d2e7cbc3bd7";
+    window.__lc.integration_name = "manual_onboarding";
+    window.__lc.product_name = "text";
+    ;(function(n,t,c){function i(n){return e._h?e._h.apply(null,n):e._q.push(n)}var e={_q:[],_h:null,_v:"2.0",on:function(){i(["on",c.call(arguments)])},once:function(){i(["once",c.call(arguments)])},off:function(){i(["off",c.call(arguments)])},get:function(){if(!e._h)throw new Error("[LiveChatWidget] You can't use getters before load.");return i(["get",c.call(arguments)])},call:function(){i(["call",c.call(arguments)])},init:function(){var n=t.createElement("script");n.async=!0,n.type="text/javascript",n.src="https://cdn.livechatinc.com/tracking.js",t.head.appendChild(n)}};!n.__lc.asyncInit&&e.init(),n.LiveChatWidget=n.LiveChatWidget||e}(window,document,[].slice))
 </script>
-</head><body><div id="root"></div><button id="chat-ph" type="button" aria-label="Open live chat" onclick="this.classList.add('wait');window.__loadChat();LiveChatWidget.call('maximize')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></button><script type="module" src="/src/main.jsx"></script></body></html>
+<noscript><a href="https://www.text.com/chat-with-ai-agent/4d3bb91c-8f3a-4596-a023-0d2e7cbc3bd7/" rel="nofollow">Chat with AI Agent</a>, powered by <a href="https://www.text.com/" rel="noopener nofollow" target="_blank">Text</a></noscript>
+<!-- End of Text code -->
+<script>
+/* Placeholder bubble: swapped out when the real widget is ready; removed if the chat script is blocked. */
+LiveChatWidget.on("ready",function(){var b=document.getElementById("chat-ph");if(b){b.classList.add("gone");setTimeout(function(){b.remove()},300)}});
+setTimeout(function(){var b=document.getElementById("chat-ph");if(b&&!LiveChatWidget._h)b.remove()},10000);
+</script>
+</head><body><div id="root"></div><button id="chat-ph" type="button" aria-label="Open live chat" onclick="this.classList.add('wait');LiveChatWidget.call('maximize')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></button><script type="module" src="/src/main.jsx"></script></body></html>
