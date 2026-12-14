@@ -3646,3 +3646,197 @@ html.fx-ready .ct-card {
     width: 100%;
   }
 }
+
+/* ===== GLOSS PASS: glass cards, glossy primary buttons, hero accent =====
+   Additive only. Reusable classes: .glass-card  .btn-glossy  .hero-glow  .glow-text
+   Remove the classes from the markup (or delete this block) and the site is exactly as before.
+   Colors reuse the brand red (--red / --red2 / --dark); 229,9,20 is --red as an RGB triplet. */
+:root {
+  --gl-red: 229, 9, 20;
+}
+
+/* 1. glass cards ------------------------------------------------------- */
+.glass-card,
+html.fx-ready .glass-card {
+  /* fallback (no backdrop-filter): slightly more opaque so text stays readable */
+  background: linear-gradient(
+    180deg,
+    rgba(34, 34, 36, 0.96) 0%,
+    rgba(14, 14, 15, 0.96) 40%,
+    rgba(10, 10, 11, 0.97) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -26px 40px -30px rgba(var(--gl-red), 0.22),
+    0 10px 28px rgba(0, 0, 0, 0.35);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-card,
+  html.fx-ready .glass-card {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(22, 22, 23, 0.78) 36%,
+      rgba(10, 10, 11, 0.8) 100%
+    );
+    -webkit-backdrop-filter: blur(12px) saturate(1.1);
+    backdrop-filter: blur(12px) saturate(1.1);
+  }
+}
+.glass-card.hot,
+html.fx-ready .glass-card.hot {
+  border-color: #5a1318;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -26px 40px -28px rgba(var(--gl-red), 0.3),
+    0 0 40px rgba(var(--gl-red), 0.12);
+}
+@media (hover: hover) and (pointer: fine) {
+  /* keep the existing hover (red border + glow + lift), just retain the top highlight */
+  html.fx-ready .glass-card:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 14px 40px rgba(0, 0, 0, 0.5),
+      0 0 28px rgba(var(--gl-red), calc(0.25 * var(--fx-glow, 1)));
+  }
+}
+
+/* 2. glossy primary buttons ---------------------------------------------- */
+.btn.p.btn-glossy {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(255, 90, 90, 0.45);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(180deg, #f5232e 0%, var(--red) 45%, var(--dark) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 6px 22px rgba(var(--gl-red), 0.38);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+.btn.p.btn-glossy:hover {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(180deg, #ff2d38 0%, #ee0f1b 45%, #a30009 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 8px 28px rgba(var(--gl-red), 0.5);
+}
+/* shine sweep (same technique as the existing one, softened; keeps a single sweep) */
+.btn.p.btn-glossy:after,
+html.fx-ready .btn.p.btn-glossy:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+}
+.btn.p.btn-glossy:hover:after,
+html.fx-ready .btn.p.btn-glossy:hover:after {
+  transform: translateX(330%) skewX(-20deg);
+  transition: transform 0.8s;
+}
+.btn.p.btn-glossy:disabled {
+  filter: saturate(0.6);
+}
+
+/* 3. hero accent: soft radial glow + one slow-floating glossy chrome ring ----- */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-glow:before {
+  content: "";
+  position: absolute;
+  right: -6%;
+  top: -18%;
+  width: 62%;
+  height: 120%;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--gl-red), 0.2),
+    rgba(var(--gl-red), 0.06) 55%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+.hero-glow i {
+  position: absolute;
+  right: 7%;
+  top: 11%;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  opacity: 0.6;
+  /* chrome ring: sharp highlight bands + a soft brand-red tint, hollowed out with a radial mask */
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.35), transparent 40%),
+    conic-gradient(
+      from 20deg,
+      #26262a,
+      #f2f2f5 9%,
+      #55555b 20%,
+      #121214 34%,
+      #7a1016 48%,
+      #c9c9cf 60%,
+      #1b1b1e 74%,
+      #ededf0 86%,
+      #26262a
+    );
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 62%, #000 97%, transparent 100%);
+  mask: radial-gradient(circle, transparent 60%, #000 62%, #000 97%, transparent 100%);
+  filter: drop-shadow(0 0 12px rgba(var(--gl-red), 0.3)) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55));
+  animation: gl-float 9s ease-in-out infinite;
+}
+@keyframes gl-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(8deg);
+  }
+}
+
+/* 4. headline glow: accent words only, very light ----------------------------- */
+.glow-text {
+  text-shadow: 0 0 22px rgba(var(--gl-red), 0.28);
+}
+
+/* responsive / performance: drop blur + float on small screens ------------------ */
+@media (max-width: 900px) {
+  .glass-card,
+  html.fx-ready .glass-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: linear-gradient(180deg, rgba(30, 30, 32, 0.96), rgba(10, 10, 11, 0.97));
+  }
+  .hero-glow i {
+    display: none;
+  }
+  .hero-glow:before {
+    width: 100%;
+    right: -30%;
+    opacity: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow i {
+    animation: none !important;
+  }
+  .btn.p.btn-glossy:after,
+  html.fx-ready .btn.p.btn-glossy:after {
+    display: none;
+  }
+}
+/* ===== END GLOSS PASS ===== */

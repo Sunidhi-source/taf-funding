@@ -44,7 +44,7 @@ function Plans({openAuth}){
       <div className="pills" role="group" aria-label="Challenge type">{PLANS.map((q,i)=><button key={i} aria-pressed={m===i} className={m===i?'on':''} onClick={()=>setM(i)}>{q.n}</button>)}</div>
       <div className="pills" role="group" aria-label="Account size">{SZ.map((q,i)=><button key={i} aria-pressed={z===i} className={z===i?'on':''} onClick={()=>setZ(i)}>${q}</button>)}</div>
     </div>
-    <div className="card pcard">
+    <div className="card glass-card pcard">
       <div className="phead"><b>{x.n} Challenge</b><div className="pprice">${price}</div><span>{x.t}</span></div>
       <dl>{x.r.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <button className="buy" onClick={buy}>Buy plan <i className="ar">&rarr;</i></button>
@@ -85,11 +85,11 @@ function RulesHub(){
     <section className="hc-hero"><div className="wrap hc-herogrid">
       <div><h1><span className="t1">Know the rules</span><span className="red">before you trade</span></h1>
         <p className="sub">Our guidelines keep every evaluation fair, transparent and focused on performance. Browse the topics below, or reach out if you need a hand.</p>
-        <Link className="btn p" to="/contact-us">Contact us <i className="ar">&rarr;</i></Link></div>
+        <Link className="btn p btn-glossy" to="/contact-us">Contact us <i className="ar">&rarr;</i></Link></div>
       <img className="side-img" src="/car-rear.webp" alt="" loading="lazy"/></div></section>
     <section className="hc"><div className="wrap">
       <div className="hc-banner"><h2>Hi there, what do you need help with today?</h2></div>
-      <div className="hc-grid">{RULES.map(x=><Link key={x.id} className="card hc-card" to={x.articles.length===1?to(x,x.articles[0]):to(x)}>
+      <div className="hc-grid">{RULES.map(x=><Link key={x.id} className="card glass-card hc-card" to={x.articles.length===1?to(x,x.articles[0]):to(x)}>
         <span className="ic"><Ico d={ICONS[x.icon]}/></span><h3>{x.title}</h3><p>{x.sub}</p>
         <div className="meta"><img src="/favicon-48.png" alt="" width="20" height="20"/><span>{by}</span><i>•</i><span>{x.articles.length} article{x.articles.length>1?'s':''}</span></div></Link>)}</div></div></section></>
 }
@@ -101,7 +101,7 @@ const CI={
 }
 function ContactCards(){
   return <div className="ct-cards">{Object.keys(CI).filter(k=>CONTACT[k]).map(k=>{const i=CI[k],v=CONTACT[k],T=i.h?'a':'div'
-    return <T key={k} className="card ct-card" {...(i.h?{href:i.h(v),...(k==='whatsapp'?{target:'_blank',rel:'noopener noreferrer'}:{})}:{})}>
+    return <T key={k} className="card glass-card ct-card" {...(i.h?{href:i.h(v),...(k==='whatsapp'?{target:'_blank',rel:'noopener noreferrer'}:{})}:{})}>
       <span className="ic"><svg className="i" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{__html:i.d}}/></span><small>{i.l}</small><b>{v}</b></T>})}</div>
 }
 
@@ -133,7 +133,7 @@ function Contact(){
   return <><div className="pt ctr"><div className="wrap"><h1><span className="t1">Contact</span><span className="red">us</span></h1>
     <p className="sub">We’re more than just a prop firm. Questions about plans, rules or payouts? Reach out and our team will get back to you.</p></div></div>
     <section style={{border:0,paddingTop:36}}><div className="wrap"><ContactCards/>
-    <div className="ct-form"><div className="card">
+    <div className="ct-form"><div className="card glass-card">
     <h3 style={{marginBottom:18}}>Send us a message</h3>
     <form onSubmit={submit} noValidate>
       <Field id="name" error={err.name}><input name="name" value={v.name} onChange={set('name')} onBlur={blur('name')} placeholder="Full name" autoComplete="name" maxLength={80} aria-invalid={!!err.name} aria-describedby="name-e"/></Field>
@@ -141,7 +141,7 @@ function Contact(){
       <Field id="phone" error={err.phone} hint="Include your country code, e.g. +91 98765 43210"><input name="phone" type="tel" inputMode="tel" value={v.phone} onChange={set('phone')} onBlur={blur('phone')} placeholder="Phone number" autoComplete="tel" maxLength={22} aria-invalid={!!err.phone} aria-describedby="phone-e"/></Field>
       <Field id="message" error={err.message}><textarea name="message" value={v.message} onChange={set('message')} onBlur={blur('message')} placeholder="Message" maxLength={2000} aria-invalid={!!err.message} aria-describedby="message-e"/></Field>
       <input className="hp" name="website" value={v.website} onChange={set('website')} tabIndex={-1} autoComplete="off" aria-hidden="true"/>
-      <button className="btn p" disabled={busy} style={{padding:15,borderRadius:999,fontSize:'1rem'}}>{busy?'Sending…':'Send message'}</button>
+      <button className="btn p btn-glossy" disabled={busy} style={{padding:15,borderRadius:999,fontSize:'1rem'}}>{busy?'Sending…':'Send message'}</button>
       <div className={'msg '+(m.ok?'ok':'err')} role="status">{m.t}</div>
     </form></div></div></div></section></>
 }
@@ -160,7 +160,7 @@ function AuthModal({mode,setMode,onDone}){
       {mode==='signup'&&<input name="name" placeholder="Full name" autoComplete="name" required/>}
       <input name="email" type="email" placeholder="Email address" autoComplete="email" required/>
       <input name="password" type="password" placeholder="Password (min 8 characters)" minLength={8} autoComplete={mode==='signup'?'new-password':'current-password'} required/>
-      <button className="btn p" style={{padding:14,borderRadius:999}}>{mode==='signup'?'Create account':'Log in'}</button>
+      <button className="btn p btn-glossy" style={{padding:14,borderRadius:999}}>{mode==='signup'?'Create account':'Log in'}</button>
       <div className="msg err" role="status">{msg}</div>
     </form></dialog>
 }
@@ -188,7 +188,7 @@ export default function App(){
         <NavLink end to="/">Home</NavLink><NavLink to="/trading-rules">Trading Rules</NavLink>
         <NavLink to="/affiliate-program">Affiliate Program</NavLink><NavLink to="/contact-us">Contact Us</NavLink></nav>
       <div className="acts">{user?<><span className="sub" style={{alignSelf:'center'}}>Hi, {user.name.split(' ')[0]}</span><button className="btn" onClick={logout}>Log out</button></>
-        :<><button className="btn" data-auth="login">Login</button><button className="btn p" data-auth="signup">Sign up</button></>}</div>
+        :<><button className="btn" data-auth="login">Login</button><button className="btn p btn-glossy" data-auth="signup">Sign up</button></>}</div>
       <button className="menu" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>☰</button></div></header>
     <main><Routes>
       <Route path="/" element={<HomePage openAuth={goAuth}/>}/>
