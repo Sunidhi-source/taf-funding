@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
-const DEFAULT_CHAT_ID = "4d3bb91c-8f3a-4596-a023-0d2e7cbc3bd7"; // public Text organization ID
+const DEFAULT_CHAT_ID = "d738275c-73a2-4c40-84f6-ae99cf098fb8"; // public Text organization ID
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
