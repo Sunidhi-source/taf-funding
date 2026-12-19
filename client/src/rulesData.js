@@ -34,7 +34,7 @@ const CAP=`<h3>Profit cap (Limitless Pro)</h3>
 
 const PRO=[
  {id:'profit-split-and-payout-schedule',title:'Profit split & payout schedule',body:`
-  <p>These rules apply to Limitless Pro during the challenge and funded stages unless a specific account term states otherwise.</p>
+  <p>These rules apply to Limitless Pro during the funded stages unless a specific account term states otherwise.</p>
   <p>Limitless Pro offers a 69% trader profit split for the lifetime of the account. The same split applies to every eligible payout.</p>
   ${dd([['Profit split','69%','Lifetime · every eligible payout'],['Payout frequency','On demand','Only 4 active days needed']])}
   <p><b>Withdrawal method:</b> Use the withdrawal method(s) currently available and approved for your account. Verification, eligibility and processing remain subject to TAF’s payout procedures and account dashboard.</p>`},
@@ -83,18 +83,7 @@ const PRO=[
   <p>Hedging is allowed. Hedging does not exempt an account from any other rule, including floating-loss limits, stop-loss requirements, drawdown limits, minimum holding time or consistency requirements.</p>`},
 
  {id:'layering',title:'Layering: hard breach',body:`
-  <p>Opening more than three positions on the same instrument in the same direction simultaneously is not allowed. Adding positions to a losing trade, grid trading or recovery-based entries may also be treated as a violation. This is a hard breach.</p>`},
-
- {id:'quick-reference-checklist',title:'Trader quick-reference checklist',body:`
-  <h3>Before opening a trade</h3>
-  <ul><li>Use a structured strategy and proper analysis.</li><li>Place an active stop loss.</li><li>Check same-instrument position count.</li><li>Avoid emotional or recovery-based entries.</li></ul>
-  <h3>While a trade is open</h3>
-  <ul><li>Hold each trade for at least 100 seconds.</li><li>Keep floating loss within 1.00% for one trade or 1.25% combined for two or more.</li><li>Do not exceed three same-direction positions on one instrument.</li><li>Do not add to losing trades or grid.</li></ul>
-  <h3>Before requesting a payout</h3>
-  <ul><li>Check the 20% trade and trading-day consistency limits.</li><li>Ensure your biggest win exceeds your biggest loss.</li><li>Remember the 4% profit cap.</li><li>Confirm the 69% lifetime split. Payouts are on demand (4 active days).</li></ul>
-  <h3>Permitted activities</h3>
-  <ul><li>News trading is allowed.</li><li>Hedging is allowed.</li><li>All other risk and account rules remain in force.</li></ul>
-  ${note('Important','This is a practical summary of Limitless Pro rules. Account-specific dashboard settings and the applicable account agreement control wherever they provide a more specific condition. TAF may review trading activity for compliance with these rules. Traders are responsible for understanding the rules before trading and before submitting a payout request.')}`}
+  <p>Opening more than three positions on the same instrument in the same direction simultaneously is not allowed. Adding positions to a losing trade, grid trading or recovery-based entries may also be treated as a violation. This is a hard breach.</p>`}
 ]
 const PRO_BODY=PRO.map(a=>`<h3>${a.title}</h3>${a.body.replace(/<h3>/g,'<h4>').replace(/<\/h3>/g,'</h4>')}`).join('')
 
@@ -226,6 +215,7 @@ export const RULES=[
 
  {id:'limitless-pro-challenge-model',title:'The Absel Funding — Limitless Pro Challenge Model',body:`
   <p>Limitless Pro is a small-account challenge with a 7% profit target, no time limit, MT5 and 1:100 leverage. Account sizes are 1.5K, 2.1K, 3.5K, 7K, 14K and 21K. The challenge fee is non-refundable.</p>
+  ${note('No restrictions. Trade freely.','Trade freely, anytime, anywhere. Make 7% and move on to the 2nd phase.')}
   ${PRO_BODY}`}
 ]},
 
@@ -268,10 +258,21 @@ export const RULES=[
   ${note('In short','There is no drawdown limit in the challenge phase, but drawdown limits apply in the live phase.')}`},
 
  {id:'limitless-pro-drawdown-rules',title:'The Absel Funding — Limitless Pro Drawdown Rules',body:`
-  <p>The following drawdown rules apply to The Absel Funding Limitless Pro Challenge model.</p>
+  <p>The following drawdown rules apply to the Limitless Pro model’s challenge phase account.</p>
 
-  ${dd([['Maximum drawdown','7%','Maximum drawdown limit'],['Daily drawdown','3%','Maximum daily drawdown limit']])}
-  <ul><li><b>Daily drawdown:</b> 3%.</li><li><b>Maximum drawdown:</b> 7%.</li></ul>`}
+  ${dd([['Maximum drawdown','None','Account is breached only if it reaches 0'],['Maximum daily drawdown','None','No daily drawdown']])}
+  <h3>Maximum drawdown: None</h3>
+  <p>There is no maximum drawdown limit. The account is breached only if it reaches 0.</p>
+  <h3>Maximum daily drawdown: None</h3>
+  <p>There is no daily drawdown limit.</p>
+  <h3>Live phase</h3>
+  <p>The following drawdown rules apply to the Limitless Pro model’s live phase account.</p>
+  ${dd([['Maximum drawdown','7%','Maximum drawdown limit in the live phase'],['Maximum daily drawdown','3%','Maximum daily drawdown limit in the live phase']])}
+  <h3>Maximum drawdown: 7%</h3>
+  <p>The maximum drawdown limit in the live phase is 7%.</p>
+  <h3>Maximum daily drawdown: 3%</h3>
+  <p>The maximum daily drawdown limit in the live phase is 3%.</p>
+  ${note('In short','There is no drawdown limit in the challenge phase, but drawdown limits apply in the live phase.')}`}
 ]},
 
 {id:'withdrawals',icon:'pay',title:'Withdrawals',sub:'Payouts, requirements and timing',articles:[
