@@ -22,8 +22,8 @@ const PLANS=[
  {n:'1-Step',t:'Funding fast',p:[49,85,179,299,405,479],r:[['Profit target','9%'],['Max daily DD','4%'],['Max overall DD','8%'],['Platform','MT5'],['News trading','Allowed'],SPLIT]},
  {n:'2-Step',t:'Industry standard',p:[39,69,155,259,329,419],r:[['Phase 1 target','8%'],['Phase 2 target','5%'],['Max daily DD','6%'],['Max overall DD','10%'],['Time limit','None'],['Platform','MT5'],['News trading','Allowed'],SPLIT]},
  {n:'Limitless',t:'High freedom',v:[
-  {n:'Limitless',t:'High freedom',base:9,p:[59,119,215,349,419,549],r:[['Profit target','10%'],['Evaluation drawdown','None'],['Daily DD (challenge phase)','None'],['Overall DD (challenge phase)','None'],['Time limit','None'],['Platform','MT5'],SPLIT]},
-  {n:'Limitless Pro',t:'Small accounts, on-demand payouts',base:9,s:['1.5K','2.1K','3.5K','7K','14K','21K'],p:[29,39,49,89,139,159],r:[['Profit target','7%'],['Max daily DD','None'],['Max overall DD','None'],['Time limit','None'],['Platform','MT5'],['Leverage','1:100'],['Weekend holding','Allowed'],['Profit split','69% on every payout'],['Payouts','On demand'],['Challenge fee','Non-refundable']]}]}]
+  {n:'Limitless',t:'High freedom',base:9,p:[59,119,215,349,419,549],r:[['Profit target','10%'],['Evaluation drawdown','None'],['Daily DD (challenge phase)','None'],['Overall DD (challenge phase)','None'],['Time limit','None'],['Platform','MT5'],SPLIT,['Payouts','Every 18 days (12 days with add-on)'],['Challenge fee','Refundable after 2nd payout (add-on)']]},
+  {n:'Limitless Pro',t:'Small accounts, on-demand payouts',base:9,s:['1.5K','2.1K','3.5K','7K','14K','21K'],p:[29,39,49,89,139,159],r:[['Profit target','7%'],['Max daily DD (challenge phase)','None'],['Max overall DD (challenge phase)','None'],['Time limit','None'],['Platform','MT5'],['Leverage','1:100'],['Weekend holding','Allowed'],['Profit split','69% on every payout'],['Payouts','On demand'],['Challenge fee','Non-refundable']]}]}]
 
 /* decorative parallax backdrop; hidden until fx.js activates it */
 const FxBg=memo(()=><div id="fx-bg" aria-hidden="true" hidden>

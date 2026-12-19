@@ -216,7 +216,13 @@ export const RULES=[
  {id:'limitless-pro-challenge-model',title:'The Absel Funding — Limitless Pro Challenge Model',body:`
   <p>Limitless Pro is a small-account challenge with a 7% profit target, no time limit, MT5 and 1:100 leverage. Account sizes are 1.5K, 2.1K, 3.5K, 7K, 14K and 21K. The challenge fee is non-refundable.</p>
   ${note('No restrictions. Trade freely.','Trade freely, anytime, anywhere. Make 7% and move on to the 2nd phase.')}
-  ${PRO_BODY}`}
+  ${PRO_BODY}
+  <h3>Minimum Trading Days Policy</h3>
+  <p>A trading day will only count towards your minimum trading days requirement if you achieve at least 0.25% profit of your initial account balance on that trading day.</p>
+  <p>If your profit is below 0.25%, that day will not be counted as a valid trading day.</p>
+  <div class="note ex"><b>Example</b><p>For a $10,000 trading account:</p><ul><li>0.25% profit = $25</li><li>Profit of $25 or more in a day = 1 valid trading day</li><li>Profit of $15 in a day = Not counted</li><li>Profit of $0 or a loss = Not counted</li></ul></div>
+  ${note('Important','You must generate at least 0.25% profit in a single trading day for it to qualify towards your minimum trading days requirement.')}
+  <p>Minimum trading days are 4 days.</p>`}
 ]},
 
 {id:'weekend-holding',icon:'live',title:'Weekend Holding',sub:'Holding positions over the weekend',articles:[
