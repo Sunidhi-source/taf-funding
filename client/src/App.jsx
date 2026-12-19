@@ -12,14 +12,18 @@ import affiliate from './pages/affiliate.html?raw'
 const CHECKOUT=import.meta.env.VITE_CRM_CHECKOUT_URL
 const CRM_SIGNUP=import.meta.env.VITE_CRM_SIGNUP_URL
 const CRM_LOGIN=import.meta.env.VITE_CRM_LOGIN_URL
+const DISCORD='https://discord.com/invite/Qr5YwCgb5'
+const DISCORD_PATH='M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .079.009c.12.1.245.199.372.293a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z'
 const AFF=affiliate.replaceAll('{{WA}}','https://wa.me/23057782498')
 const Raw=memo(({h})=><div dangerouslySetInnerHTML={{__html:h}}/>)
 const SZ=['5K','10K','25K','50K','78K','100K']
-const FEE='Refunded after 2nd payout'
+const SPLIT=['Profit split','Up to 90%']
 const PLANS=[
- {n:'1-Step',t:'Funding fast',p:[49,85,179,299,405,479],r:[['Profit target','9%'],['Max daily DD','4%'],['Max overall DD','8%'],['Profit split','80 / 85 / 90%'],['Platform','MT5'],['News trading','Allowed'],['Payouts','Every 12 days'],['Challenge fee',FEE]]},
- {n:'2-Step',t:'Industry standard',p:[39,69,155,259,329,419],r:[['Phase 1 target','8%'],['Phase 2 target','5%'],['Max daily DD','6%'],['Max overall DD','10%'],['Time limit','None'],['Platform','MT5'],['News trading','Allowed'],['Payouts','Every 12 days'],['Challenge fee',FEE]]},
- {n:'Limitless',t:'High freedom',p:[59,119,215,349,419,549],r:[['Profit target','10%'],['Evaluation drawdown','None'],['Daily DD (challenge phase)','None'],['Overall DD (challenge phase)','None'],['Time limit','None'],['Platform','MT5'],['Payouts','Every 18 days, 12 days (with add-on)'],['Challenge fee','Refundable after 2nd payout (add-on)']]}]
+ {n:'1-Step',t:'Funding fast',p:[49,85,179,299,405,479],r:[['Profit target','9%'],['Max daily DD','4%'],['Max overall DD','8%'],['Platform','MT5'],['News trading','Allowed'],SPLIT]},
+ {n:'2-Step',t:'Industry standard',p:[39,69,155,259,329,419],r:[['Phase 1 target','8%'],['Phase 2 target','5%'],['Max daily DD','6%'],['Max overall DD','10%'],['Time limit','None'],['Platform','MT5'],['News trading','Allowed'],SPLIT]},
+ {n:'Limitless',t:'High freedom',v:[
+  {n:'Limitless',t:'High freedom',base:9,p:[59,119,215,349,419,549],r:[['Profit target','10%'],['Evaluation drawdown','None'],['Daily DD (challenge phase)','None'],['Overall DD (challenge phase)','None'],['Time limit','None'],['Platform','MT5'],SPLIT]},
+  {n:'Limitless Pro',t:'Small accounts, on-demand payouts',base:9,s:['1.5K','2.1K','3.5K','7K','14K','21K'],p:[29,39,49,89,139,159],r:[['Profit target','7%'],['Max daily DD','3%'],['Max overall DD','7%'],['Time limit','None'],['Platform','MT5'],['Leverage','1:100'],['Weekend holding','Allowed'],['Profit cap','4% of account capital'],['Profit split','69% on every payout'],['Payouts','On demand (4 active days)'],['Challenge fee','Non-refundable']]}]}]
 
 /* decorative parallax backdrop; hidden until fx.js activates it */
 const FxBg=memo(()=><div id="fx-bg" aria-hidden="true" hidden>
@@ -36,16 +40,18 @@ const FxBg=memo(()=><div id="fx-bg" aria-hidden="true" hidden>
 </div>)
 
 function Plans({openAuth}){
-  const [m,setM]=useState(0),[z,setZ]=useState(2)
-  const x=PLANS[m],price=x.p[z]
-  const buy=()=>CHECKOUT?location.href=`${CHECKOUT}?plan=${encodeURIComponent(x.n+' Challenge')}&size=${SZ[z]}&price=${price}`:openAuth('signup')
+  const [m,setM]=useState(0),[vi,setVi]=useState(0),[z,setZ]=useState(2)
+  const grp=PLANS[m],x=grp.v?grp.v[vi]:grp,sizes=x.s||SZ,full=x.p[z],price=x.base||full,act=x.base?full-x.base:0
+  const buy=()=>CHECKOUT?location.href=`${CHECKOUT}?plan=${encodeURIComponent(x.n+' Challenge')}&size=${sizes[z]}&price=${price}${act?`&activation_fee=${act}`:''}`:openAuth('signup')
   return <>
     <div className="tabs">
-      <div className="pills" role="group" aria-label="Challenge type">{PLANS.map((q,i)=><button key={i} aria-pressed={m===i} className={m===i?'on':''} onClick={()=>setM(i)}>{q.n}</button>)}</div>
-      <div className="pills" role="group" aria-label="Account size">{SZ.map((q,i)=><button key={i} aria-pressed={z===i} className={z===i?'on':''} onClick={()=>setZ(i)}>${q}</button>)}</div>
+      <div className="pills" role="group" aria-label="Challenge type">{PLANS.map((q,i)=><button key={i} aria-pressed={m===i} className={m===i?'on':''} onClick={()=>{setM(i);setVi(0);setZ(2)}}>{q.n}</button>)}</div>
+      {grp.v&&<div className="pills" role="group" aria-label="Limitless option">{grp.v.map((q,i)=><button key={i} aria-pressed={vi===i} className={vi===i?'on':''} onClick={()=>{setVi(i);setZ(2)}}>{q.n}</button>)}</div>}
+      <div className="pills" role="group" aria-label="Account size">{sizes.map((q,i)=><button key={i} aria-pressed={z===i} className={z===i?'on':''} onClick={()=>setZ(i)}>${q}</button>)}</div>
     </div>
     <div className="card glass-card pcard">
       <div className="phead"><b>{x.n} Challenge</b><div className="pprice">${price}</div><span>{x.t}</span></div>
+      {act>0&&<div className="pact">(Activation fee ${act})</div>}
       <dl>{x.r.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <button className="buy" onClick={buy}>Buy plan <i className="ar">&rarr;</i></button>
     </div></>
@@ -183,6 +189,7 @@ export default function App(){
   const logo=(h)=><Link className="logo" to="/"><img src="/logo-v2.webp" alt="TAF – The Absel Funding" width={Math.round(h*3.3)} height={h} style={{height:h}}/></Link>
   return <>
     <FxBg/>
+    <div className="dc-bar"><a href={DISCORD} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={DISCORD_PATH}/></svg><span>Join our Discord community</span><b>Join now <i className="ar">&rarr;</i></b></a></div>
     <header><div className="wrap">{logo(54)}
       <nav className={open?'open':''} aria-label="Main">
         <NavLink end to="/">Home</NavLink><NavLink to="/trading-rules">Trading Rules</NavLink>
@@ -200,6 +207,7 @@ export default function App(){
     <footer><div className="wrap foot">{logo(48)}
       <nav aria-label="Footer"><Link to="/">Home</Link><Link to="/trading-rules">Trading Rules</Link><Link to="/affiliate-program">Affiliate Program</Link><Link to="/contact-us">Contact Us</Link></nav>
       <div className="social" aria-label="Social links">
+        <a href={DISCORD} target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24"><path d={DISCORD_PATH}/></svg></a>
         <a href="https://www.instagram.com/abselfunding" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.400A4.600 4.600 0 1 0 12 16.600 4.600 4.600 0 0 0 12 7.400zm0 7.600a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5-8.800a1.100 1.100 0 1 0 0 2.200 1.100 1.100 0 0 0 0-2.200zM12 4c2.700 0 3 0 4.100.1 3.300.1 4.800 1.700 4.900 4.900.1 1.100.1 1.400.1 4.100s0 3-.1 4.100c-.1 3.200-1.600 4.800-4.900 4.900-1.100.1-1.400.1-4.100.1s-3 0-4.100-.1c-3.300-.1-4.800-1.700-4.900-4.900C3 15 3 14.700 3 12s0-3 .1-4.100C3.200 4.700 4.800 3.200 8 3.100 9 3 9.300 3 12 3zm0-1.800c-2.700 0-3.100 0-4.100.1C3.700 2.500 1.600 4.700 1.400 7.900 1.300 9 1.300 9.300 1.300 12s0 3 .1 4.100c.2 4.200 2.400 6.400 6.500 6.600 1 .1 1.400.1 4.100.1s3.100 0 4.100-.1c4.200-.2 6.400-2.400 6.500-6.600.1-1.100.1-1.400.1-4.100s0-3-.1-4.100c-.2-4.200-2.400-6.400-6.500-6.600C15.100 1.300 14.700 1.300 12 1.300z"/></svg></a>
         <a href="https://youtube.com/@theabselfunding" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg></a>
         <a href="https://t.me/theabselfunding" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.300-1.700.8l-4.800-3.600-2.300 2.200c-.3.300-.5.500-1 .5l.3-4.900 8.900-8c.4-.3-.1-.5-.6-.2L6.500 13.200l-4.700-1.500c-1-.3-1-1 .2-1.500L20.400 3.100c.9-.3 1.700.2 1.500 1.200z"/></svg></a>

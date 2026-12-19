@@ -3840,3 +3840,52 @@ html.fx-ready .btn.p.btn-glossy:hover:after {
   }
 }
 /* ===== END GLOSS PASS ===== */
+
+/* discord announcement bar (top of every page) */
+.dc-bar {
+  background: linear-gradient(90deg, #5865f2, #3b46c4);
+  position: relative;
+  z-index: 21;
+}
+.dc-bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 16px;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: center;
+}
+.dc-bar svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  flex: none;
+}
+.dc-bar b {
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+.dc-bar a:hover b {
+  background: rgba(255, 255, 255, 0.3);
+}
+@media (max-width: 520px) {
+  .dc-bar a {
+    font-size: 0.8rem;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+}
+
+/* activation fee note under the price (Limitless / Limitless Pro) */
+.pact {
+  text-align: center;
+  color: #ddd;
+  font-size: 0.82rem;
+  margin: -4px 0 14px;
+}
