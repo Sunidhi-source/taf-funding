@@ -15,6 +15,7 @@ import { useFx } from "./fx.js";
 import home from "./pages/home.html?raw";
 import { RULES, ICONS } from "./rulesData.js";
 import { CONTACT } from "./contactInfo.js";
+import PromoPopup from "./PromoPopup.jsx";
 import affiliate from "./pages/affiliate.html?raw";
 
 const CHECKOUT = import.meta.env.VITE_CRM_CHECKOUT_URL;
@@ -202,6 +203,16 @@ function Plans({ openAuth }) {
   const [m, setM] = useState(0),
     [vi, setVi] = useState(0),
     [z, setZ] = useState(2);
+  useEffect(() => {
+    // the promo popup's $9 offer is the Limitless plan
+    const show = () => {
+      setM(PLANS.findIndex((q) => q.n === "Limitless"));
+      setVi(0);
+      setZ(2);
+    };
+    window.addEventListener("taf:limitless", show);
+    return () => window.removeEventListener("taf:limitless", show);
+  }, []);
   const grp = PLANS[m],
     x = grp.v ? grp.v[vi] : grp,
     sizes = x.s || SZ,
@@ -290,6 +301,7 @@ function HomePage({ openAuth }) {
     <>
       <Raw h={home} />
       {slot && createPortal(<Plans openAuth={openAuth} />, slot)}
+      <PromoPopup />
     </>
   );
 }
