@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, memo } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, memo } from "react";
 import { createPortal } from "react-dom";
 import {
   Routes,
@@ -16,6 +16,7 @@ import home from "./pages/home.html?raw";
 import { RULES, ICONS } from "./rulesData.js";
 import { CONTACT } from "./contactInfo.js";
 import PromoPopup from "./PromoPopup.jsx";
+import { heroFilm } from "./heroFilm.js";
 import affiliate from "./pages/affiliate.html?raw";
 
 const CHECKOUT = import.meta.env.VITE_CRM_CHECKOUT_URL;
@@ -297,6 +298,7 @@ function Plans({ openAuth }) {
 function HomePage({ openAuth }) {
   const [slot, setSlot] = useState(null);
   useEffect(() => setSlot(document.getElementById("planGrid")), []);
+  useLayoutEffect(() => heroFilm(), []);
   return (
     <>
       <Raw h={home} />
@@ -994,6 +996,15 @@ export default function App() {
           </span>
           <span>
             Trade. Grow. Earn.<span className="slash">//</span>
+          </span>
+          <span className="credit">
+            3D car:{" "}
+            <a href="https://sketchfab.com/3d-models/porshe-gt3-rs-699799e735854ef582ae2aeea90b05d2" target="_blank" rel="noopener noreferrer">
+              “PORSHE GT3 RS” by blenderbett
+            </a>
+            ,{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+            , modified
           </span>
         </div>
       </footer>

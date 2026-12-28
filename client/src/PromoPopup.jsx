@@ -9,6 +9,13 @@ const ALT =
 /* Lives only in memory: every fresh visit or reload shows the popup again,
    but moving between pages and back to Home does not. */
 let seen = false;
+let open = false;
+// the hero video waits for the popup, so visitors don't miss it
+export const promoPending = () => !seen || open;
+const done = () => {
+  open = false;
+  window.dispatchEvent(new Event("taf:promo-closed"));
+};
 
 export default function PromoPopup() {
   const ref = useRef(null);
@@ -19,6 +26,10 @@ export default function PromoPopup() {
     if (seen) return;
     const img = new Image();
     img.onload = () => setReady(true);
+    img.onerror = () => {
+      seen = true;
+      done();
+    };
     img.src = SRC;
     return () => {
       img.onload = null;
@@ -28,9 +39,11 @@ export default function PromoPopup() {
   useEffect(() => {
     if (!ready) return;
     seen = true;
+    open = true;
     ref.current.showModal();
     document.documentElement.style.overflow = "hidden";
     return () => {
+      open = false;
       document.documentElement.style.overflow = "";
     };
   }, [ready]);
@@ -38,6 +51,7 @@ export default function PromoPopup() {
   const close = () => {
     document.documentElement.style.overflow = "";
     setReady(false);
+    done();
   };
 
   const start = () => {
