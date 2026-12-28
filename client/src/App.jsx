@@ -60,6 +60,7 @@ const PLANS = [
   },
   {
     n: "Limitless",
+    tag: "Hybrid Models",
     t: "High freedom",
     v: [
       {
@@ -81,6 +82,7 @@ const PLANS = [
       },
       {
         n: "Limitless Pro",
+        tag: "Best Seller",
         t: "Small accounts, on-demand payouts",
         base: 9,
         s: ["1.5K", "2.1K", "3.5K", "7K", "14K", "21K"],
@@ -240,6 +242,16 @@ function Plans({ openAuth }) {
               }}
             >
               {q.n}
+              {q.tag && (
+                <span className="ptag">
+                  <i />
+                  <span>
+                    {q.tag.split(" ").map((w) => (
+                      <em key={w}>{w}</em>
+                    ))}
+                  </span>
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -256,6 +268,16 @@ function Plans({ openAuth }) {
                 }}
               >
                 {q.n}
+                {q.tag && (
+                  <span className="ptag">
+                    <i />
+                    <span>
+                      {q.tag.split(" ").map((w) => (
+                        <em key={w}>{w}</em>
+                      ))}
+                    </span>
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -999,11 +1021,21 @@ export default function App() {
           </span>
           <span className="credit">
             3D car:{" "}
-            <a href="https://sketchfab.com/3d-models/porshe-gt3-rs-699799e735854ef582ae2aeea90b05d2" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://sketchfab.com/3d-models/porshe-gt3-rs-699799e735854ef582ae2aeea90b05d2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               “PORSHE GT3 RS” by blenderbett
             </a>
             ,{" "}
-            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              CC BY 4.0
+            </a>
             , modified
           </span>
         </div>

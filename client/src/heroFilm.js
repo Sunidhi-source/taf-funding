@@ -16,12 +16,27 @@ export function heroFilm() {
     loop.play().then(() => film.classList.add("looping"), still);
   intro.addEventListener("ended", startLoop);
   intro.addEventListener("error", still);
-  let started = false;
+  intro.addEventListener(
+    "playing",
+    () => {
+      // slow network: bring the video back if the picture had taken over
+      film.classList.remove("still");
+      loop.preload = "auto";
+      loop.load();
+    },
+    { once: true },
+  );
+  let started = false,
+    stall;
   const begin = () => {
     if (started) return;
     started = true;
     clearTimeout(wait);
     intro.play().catch(still);
+    // if the video has not moved after a few seconds, show the picture instead
+    stall = setTimeout(() => {
+      if (intro.currentTime === 0 && !document.hidden) still();
+    }, 4000);
   };
   window.addEventListener("taf:promo-closed", begin);
   // smoothness: freeze background effects while the video is on screen,
@@ -43,6 +58,7 @@ export function heroFilm() {
   );
   return () => {
     clearTimeout(wait);
+    clearTimeout(stall);
     watch.disconnect();
     document.documentElement.classList.remove("hero-on");
     window.removeEventListener("taf:promo-closed", begin);
