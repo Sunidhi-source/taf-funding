@@ -21,7 +21,7 @@ const ex = (t, x) => `<div class="note ex"><b>${t}</b><p>${x}</p></div>`;
 const FLOAT = `<h3>Floating loss rule</h3>
   <p>To manage risk, your floating loss must stay within the limits below:</p>
   <ul><li><b>Single trade:</b> The floating loss on any one trade must not exceed 1% of your account capital.</li><li><b>Multiple open trades:</b> If you have more than one trade open, the combined floating loss across those trades must not exceed 2% of your account capital.</li></ul>
-  <p>Exceeding either applicable limit will result in an account breach.</p>`;
+  <p>Exceeding either applicable limit will result in an account breach. (Opening of trade in same pair and in same direction is considered as 1 trade only.)</p>`;
 const WEEKEND = `<div class="note"><b>Applies to every account</b><p><strong>This applies to every account type and every account size.</strong></p></div>
   <h3>Yes — Weekend Holding Is Allowed (With Prior Approval)</h3>
   <ul><li>Traders are permitted to hold positions over the weekend in both challenge and funded phases, but prior approval is required.</li><li>To hold trades over the weekend, traders must email support / contact us for live support before the market closes on Friday informing the team that positions will remain open.</li><li>Failure to notify support before the Friday market close will result in a hard breach and account termination.</li><li>You may keep trades open beyond the market close on Friday and continue managing them when the market reopens, provided approval has been granted.</li></ul>`;
@@ -77,7 +77,7 @@ const PRO = [
     body: `
   <p>Floating loss means the unrealised loss on open positions, measured against account capital. These are maximum permitted floating-loss limits, not targets.</p>
   <ul><li><b>One open trade:</b> maximum combined floating loss of 1.00% of account capital.</li><li><b>Two or more open trades:</b> maximum combined floating loss of 1.25% of account capital.</li></ul>
-  <p>Exceeding the applicable floating-loss limit may result in an account breach and/or review by the Risk Management Team. For multiple open trades, the 1.25% threshold applies to the combined floating loss.</p>`,
+  <p>Exceeding the applicable floating-loss limit may result in an account breach and/or review by the Risk Management Team. For multiple open trades, the 1.25% threshold applies to the combined floating loss. (Opening of trade in same pair and in same direction is considered as 1 trade only.)</p>`,
   },
 
   {
